@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>FITFILIP Recomp 43</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+      line-height: 1.45;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(10px);
+      padding: 14px 16px;
+      border-bottom: 1px solid #1e293b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 { font-size: 18px; margin: 0; font-weight: 700; letter-spacing: -0.3px; }
+    header span.badge {
+      font-size: 11px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      padding: 4px 8px;
+      border-radius: 99px;
+      font-weight: 600;
+    }
+
+    main { padding: 14px; max-width: 640px; margin: 0 auto; }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 0 10px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #0f172a;
+    }
+
+    /* Buttons & Inputs */
+    button.primary {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    button.secondary {
+      padding: 8px 12px;
+      border: 1px solid var(--surface-2);
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.small { padding: 6px 10px; font-size: 12px; }
+
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--surface-2);
+      background: #0f172a;
+      color: var(--text);
+      font-size: 14px;
+    }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+
+    /* Band pill */
+    .band-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 6px;
+    }
+
+    /* Exercise Animation Box */
+    .anim-box {
+      background: #0b1120;
+      border-radius: 12px;
+      padding: 10px;
+      margin: 10px 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid #1e293b;
+    }
+    .anim-svg {
+      width: 88px;
+      height: 88px;
+      flex-shrink: 0;
+      background: #0f172a;
+      border-radius: 10px;
+    }
+    .setup-tag {
+      display: inline-block;
+      font-size: 11px;
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--warning);
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    /* Sets table */
+    .set-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      background: rgba(15, 23, 42, 0.6);
+      border-radius: 8px;
+      margin-top: 6px;
+      font-size: 13px;
+    }
+    .set-row .del {
+      color: var(--danger);
+      background: none;
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+      padding: 0 4px;
+    }
+
+    /* Floating Rest Timer */
+    #rest-bar {
+      position: fixed;
+      bottom: 72px;
+      left: 12px;
+      right: 12px;
+      max-width: 616px;
+      margin: 0 auto;
+      background: #0284c7;
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 12px;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      z-index: 30;
+    }
+
+    /* Bottom Navigation */
+    nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid #1e293b;
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 0 10px 0;
+      z-index: 25;
+    }
+    nav button {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 11px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    nav button.active { color: var(--accent); }
+    nav svg { width: 22px; height: 22px; }
+
+    .screen { display: none; }
+    .screen.active { display: block; }
+
+    .stat-big { font-size: 22px; font-weight: 800; color: var(--accent); }
+    .stat-sub { font-size: 11px; color: var(--muted); }
+
+    canvas { width: 100%; height: 150px; background: #0b1120; border-radius: 10px; }
+
+    /* SVG Keyframes */
+    @keyframes squatMove {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(18px); }
+    }
+    @keyframes pressOut {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(18px); }
+    }
+    @keyframes pullUp {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-16px); }
+    }
+    @keyframes pullDown {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(18px); }
+    }
+    @keyframes hingeMove {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(35deg); }
+    }
+    .anim-squat { animation: squatMove 2.6s ease-in-out infinite; }
+    .anim-press { animation: pressOut 2.4s ease-in-out infinite; }
+    .anim-pullup { animation: pullUp 2.4s ease-in-out infinite; }
+    .anim-pulldown { animation: pullDown 2.4s ease-in-out infinite; }
+    .anim-hinge { transform-origin: 44px 52px; animation: hingeMove 2.8s ease-in-out infinite; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>FITFILIP <span style="color:var(--accent)">RECOMP</span></h1>
+  <span class="badge" id="header-goal">92 кг → 85 кг | 160г белка</span>
+</header>
+
+<main>
+  <!-- SCREEN 1: WORKOUTS -->
+  <section id="screen-workout" class="screen active">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="selectProgram('A')" id="tab-A">Тренировка А</button>
+      <button class="tab-btn" onclick="selectProgram('B')" id="tab-B">Тренировка Б</button>
+    </div>
+
+    <div class="card" style="padding:12px 14px; display:flex; justify-content:space-between; align-items:center;">
+      <div>
+        <div style="font-size:13px; font-weight:700;" id="workout-subtitle">База: Ноги, Грудь, Толщина спины</div>
+        <div style="font-size:11px; color:var(--muted);">Рекомендуемый отдых: 90 сек (база) / 60 сек (руки)</div>
+      </div>
+      <button class="secondary small" onclick="startRest(90)">⏱ 90с</button>
+    </div>
+
+    <div id="exercises-container"></div>
+  </section>
+
+  <!-- SCREEN 2: DAILY CHECK-IN & PROGRESS -->
+  <section id="screen-progress" class="screen">
+    <div class="card">
+      <div class="card-title">Ежедневный чек-ин (Рекомпозиция)</div>
+      <div class="grid-3" style="margin-bottom:10px;">
+        <div>
+          <label>Вес утром (кг)</label>
+          <input type="number" step="0.1" id="in-weight" placeholder="91.5" />
+        </div>
+        <div>
+          <label>Шаги (цель 9к)</label>
+          <input type="number" step="500" id="in-steps" placeholder="9500" />
+        </div>
+        <div>
+          <label>Белок (цель 160г)</label>
+          <input type="number" step="5" id="in-protein" placeholder="160" />
+        </div>
+      </div>
+      <button class="primary" onclick="saveDailyMetrics()">Сохранить показатели за сегодня</button>
+    </div>
+
+    <div class="grid-3" style="margin-bottom:14px;">
+      <div class="card" style="margin:0; text-align:center; padding:12px;">
+        <div class="stat-big" id="stat-weight">92.0</div>
+        <div class="stat-sub">Текущий вес (кг)</div>
+      </div>
+      <div class="card" style="margin:0; text-align:center; padding:12px;">
+        <div class="stat-big" id="stat-workouts">0</div>
+        <div class="stat-sub">Тренировок всего</div>
+      </div>
+      <div class="card" style="margin:0; text-align:center; padding:12px;">
+        <div class="stat-big" id="stat-avg-steps">0</div>
+        <div class="stat-sub">Ср. шагов (7 дн)</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Динамика веса тела</div>
+      <canvas id="weight-chart" width="560" height="160"></canvas>
+    </div>
+
+    <div class="card">
+      <div class="card-title">История последних тренировок</div>
+      <div id="history-list" style="font-size:13px; color:var(--muted);">Пока нет завершённых подходов.</div>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: REMINDERS & GUIDE -->
+  <section id="screen-settings" class="screen">
+    <div class="card">
+      <div class="card-title">Умные напоминания</div>
+      <p style="font-size:13px; color:var(--muted); margin-top:0;">
+        Браузерные уведомления работают, когда вкладка активна в фоне. Для 100% надёжности на Android добавьте расписание в системный календарь.
+      </p>
+      <div class="grid-2" style="margin-bottom:10px;">
+        <div>
+          <label>Время тренировок (Пн/Ср/Пт)</label>
+          <input type="time" id="rem-workout-time" value="19:00" />
+        </div>
+        <div>
+          <label>Вечерний чек-ин (Вес/Шаги)</label>
+          <input type="time" id="rem-checkin-time" value="21:30" />
+        </div>
+      </div>
+      <div class="grid-2">
+        <button class="primary" onclick="enableBrowserNotifications()">🔔 Вкл. в браузере</button>
+        <button class="secondary" onclick="downloadICS()">📅 В календарь (.ics)</button>
+      </div>
+      <div id="notif-status" style="font-size:12px; color:var(--accent); margin-top:8px;"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Шпаргалка по резинкам FITFILIP</div>
+      <div id="bands-reference" style="font-size:13px;"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Техника безопасности и ориентиры</div>
+      <ul style="font-size:13px; color:var(--muted); padding-left:18px; margin:0;">
+        <li style="margin-bottom:6px;"><b>Дверной якорь:</b> дверь должна закрываться <b>на вас</b> (в сторону петли), чтобы полотно упиралось в косяк.</li>
+        <li style="margin-bottom:6px;"><b>Карабины:</b> всегда закручивайте фиксатор муфты перед натяжением.</li>
+        <li style="margin-bottom:6px;"><b>Питание (43 года, 92 кг):</b> 2200–2350 ккал/день, белок 155–165 г, жиры ~80 г.</li>
+        <li><b>Прогрессия:</b> когда легко делаете 15 повторений — добавляйте вторую резинку или берите следующий цвет.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Резервная копия данных</div>
+      <div class="grid-2">
+        <button class="secondary" onclick="exportData()">⬇ Экспорт JSON</button>
+        <button class="secondary" onclick="document.getElementById('import-file').click()">⬆ Импорт JSON</button>
+        <input type="file" id="import-file" accept=".json" style="display:none" onchange="importData(event)" />
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- FLOATING REST TIMER -->
+<div id="rest-bar">
+  <div>
+    <div style="font-size:11px; opacity:0.85;">Отдых между подходами</div>
+    <div style="font-size:20px; font-weight:800;" id="rest-timer-display">01:30</div>
+  </div>
+  <div style="display:flex; gap:6px;">
+    <button class="secondary small" style="border-color:rgba(255,255,255,0.4); color:#fff;" onclick="addRest(30)">+30с</button>
+    <button class="secondary small" style="border-color:rgba(255,255,255,0.4); color:#fff;" onclick="stopRest()">Сброс</button>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav>
+  <button class="active" onclick="switchScreen('workout', this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 6.5h11M6.5 17.5h11M3 10v4M21 10v4M6 8v8M18 8v8"/></svg>
+    Тренировка
+  </button>
+  <button onclick="switchScreen('progress', this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18M7 14l4-4 4 4 5-6"/></svg>
+    Прогресс
+  </button>
+  <button onclick="switchScreen('settings', this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    Настройки
+  </button>
+</nav>
+
+<script>
+  // --- DATA: FITFILIP BANDS ---
+  const BANDS = [
+    { id: 'gray', name: 'Серая (1–5 кг)', min: 1, max: 5, avg: 3, color: '#9ca3af' },
+    { id: 'yellow', name: 'Жёлтая (3–11 кг)', min: 3, max: 11, avg: 7, color: '#facc15' },
+    { id: 'orange', name: 'Оранжевая (5–20 кг)', min: 5, max: 20, avg: 12, color: '#fb923c' },
+    { id: 'purple', name: 'Фиолетовая (10–30 кг)', min: 10, max: 30, avg: 20, color: '#a855f7' },
+    { id: 'green', name: 'Зелёная (15–40 кг)', min: 15, max: 40, avg: 28, color: '#22c55e' },
+    { id: 'blue', name: 'Синяя (20–60 кг)', min: 20, max: 60, avg: 40, color: '#3b82f6' },
+    { id: 'red', name: 'Красная (30–85 кг)', min: 30, max: 85, avg: 55, color: '#ef4444' },
+    { id: 'black', name: 'Чёрная (40–105 кг)', min: 40, max: 105, avg: 70, color: '#475569' }
+  ];
+
+  // --- SVG ANIMATIONS ---
+  const SVGS = {
+    squat: `<svg class="anim-svg" viewBox="0 0 88 88">
+      <line x1="20" y1="78" x2="68" y2="78" stroke="#475569" stroke-width="3"/>
+      <g class="anim-squat">
+        <circle cx="44" cy="20" r="6" fill="#38bdf8"/>
+        <line x1="22" y1="29" x2="66" y2="29" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/>
+        <line x1="44" y1="26" x2="44" y2="50" stroke="#38bdf8" stroke-width="3"/>
+        <line x1="24" y1="29" x2="32" y2="78" stroke="#22c55e" stroke-width="2" stroke-dasharray="3,2"/>
+        <line x1="64" y1="29" x2="56" y2="78" stroke="#22c55e" stroke-width="2" stroke-dasharray="3,2"/>
+      </g>
+      <polyline points="44,50 32,64 32,78" fill="none" stroke="#38bdf8" stroke-width="3"/>
+      <polyline points="44,50 56,64 56,78" fill="none" stroke="#38bdf8" stroke-width="3"/>
+    </svg>`,
+    press: `<svg class="anim-svg" viewBox="0 0 88 88">
+      <line x1="14" y1="12" x2="14" y2="78" stroke="#64748b" stroke-width="4"/>
+      <circle cx="14" cy="36" r="3" fill="#f59e0b"/>
+      <circle cx="34" cy="22" r="6" fill="#38bdf8"/>
+      <line x1="34" y1="28" x2="34" y2="56" stroke="#38bdf8" stroke-width="3"/>
+      <line x1="34" y1="56" x2="28" y2="78" stroke="#38bdf8" stroke-width="3"/>
+      <line x1="34" y1="56" x2="42" y2="78" stroke="#38bdf8" stroke-width="3"/>
+      <g class="anim-press">
+        <line x1="34" y1="36" x2="54" y2="36" stroke="#38bdf8" stroke-width="3"/>
+        <circle cx="56" cy="36" r="4" fill="#f8fafc"/>
+        <line x1="14" y1="36" x2="54" y2="36" stroke="#22c55e" stroke-width="2" stroke-dasharray="3,2"/>
+      </g>
+    </svg>`,
+    row: `<svg class="anim-svg" viewBox="0 0 88 88">
+      <line x1="20" y1="78" x2="68" y2="78" stroke="#475569" stroke-width="3"/>
+      <circle cx="56" cy="28" r="6" fill="#38bdf8"/>
+      <polyline points="34,78 36,54 52,34" fill="none" stroke="#38bdf8" stroke-width="3"/>
+      <g class="anim-pullup">
+        <line x1="50" y1="36" x2="46" y2="56" stroke="#38bdf8" stroke-width="3"/>
+        <circle cx="46" cy="58" r="4" fill="#f8fafc"/>
+        <line x1="46" y1="58" x2="36" y2="78" stroke="#3b82f6" stroke-width="2" stroke-dasharray="3,2"/>
+      </g>
+    </svg>`,
+    overhead: `<svg class="anim-svg" viewBox="0 0 88 88">
+      <line x1="24" y1="78" x2="64" y2="78" stroke="#475569" stroke-width="3"/>
+      <circle cx="44" cy="24" r="6" fill="#38bdf8"/>
+      <line x1="44" y1="30" x2="44" y2="56" stroke="#38bdf8" stroke-width="3"/>
+      <line x1="44" y1="56" x2="36" y2="78" stroke="#38bdf8" stroke-width="3"/>
+      <line x1="44" y1="56" x2="52" y2="78" stroke="#38bdf8" stroke-width="3"/>
+      <g class="anim-pullup">
+        <line x1="24" y1="32" x2="64" y2="32" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/>
+        <line x1="26" y1="32" x2="36" y2="78" stroke="#a855f7" stroke-width="2" stroke-dasharray="3,2"/>
+        <line x1="62" y1="32" x2="52" y2="78" stroke="#a855f7" stroke-width="2" stroke-dasharray="3,2"/>
+      </g>
+    </svg>`,
+    hinge: `<svg class="anim-svg" viewBox="0 0 88 88">
+      <line x1="22" y1="78" x2="66" y2="78" stroke="#475569" stroke-width="3"/>
+      <line x1="44" y1="52" x2="40" y2="78" stroke="#38bdf8" stroke-width="3"/>
+      <g class="anim-hinge">
+        <line x1="44" y1="52" x2="44" y2="26" stroke="#38bdf8" stroke-width="3"/>
+        <circle cx="44" cy="19" r="6" fill="#38bdf8"/>
+        <line x1="44" y1="30" x2="52" y2="52" stroke="#38bdf8" stroke-width="3"/>
+        <circle cx="52" cy="54" r="4" fill="#f8fafc"/>
+      </g>
+      <line x1="40" y1="78" x2="52" y2="54" stroke="#ef4444" stroke-width="2" stroke-dasharray="3,2"/>
+    </svg>`,
+    pulldown: `<svg class="anim-svg" viewBox="0 0 88 88">
+      <line x1="16" y1="10" x2="16" y2="78" stroke="#64748b" stroke-width="4"/>
+      <circle cx="16" cy="14" r="3" fill="#f59e0b"/>
+      <circle cx="48" cy="36" r="6" fill="#38bdf8"/>
+      <polyline points="48,42 48,66 34,76" fill="none" stroke="#38bdf8" stroke-width="3"/>
+      <g class="anim-pulldown">
+        <line x1="48" y1="44" x2="34" y2="28" stroke="#38bdf8" stroke-width="3"/>
+        <circle cx="34" cy="28" r="4" fill="#f8fafc"/>
+        <line x1="16" y1="14" x2="34" y2="28" stroke="#3b82f6" stroke-width="2" stroke-dasharray="3,2"/>
+      </g>
+    </svg>`
+  };
+
+  // --- PROGRAM DATA ---
+  const PROGRAMS = {
+    A: {
+      subtitle: 'База: Ноги, Грудь, Толщина спины, Плечи',
+      exercises: [
+        {
+          id: 'a1',
+          name: 'Приседания с грифом',
+          setup: 'Гриф + петля под стопами (Зелёная / Синяя)',
+          target: '4 подхода × 12–15 повт.',
+          anim: 'squat',
+          defaultBand: 'blue',
+          defaultReps: 12,
+          tips: 'Встаньте в кроссовках на середину петли, концы пристегните карабинами к грифу. Гриф на трапециях, спина ровная, присед до параллели.'
+        },
+        {
+          id: 'a2',
+          name: 'Жим грифа от груди стоя',
+          setup: 'Дверной якорь (уровень груди) + Гриф',
+          target: '4 подхода × 10–15 повт.',
+          anim: 'press',
+          defaultBand: 'green',
+          defaultReps: 12,
+          tips: 'Встаньте спиной к двери в разножку (одна нога впереди). Выжимайте гриф вперёд, сводя грудные мышцы.'
+        },
+        {
+          id: 'a3',
+          name: 'Тяга грифа к поясу в наклоне',
+          setup: 'Гриф + петля под стопами (Зелёная / Синяя)',
+          target: '4 подхода × 12–15 повт.',
+          anim: 'row',
+          defaultBand: 'green',
+          defaultReps: 12,
+          tips: 'Наклон корпуса ~45°, поясница строго прогнута. Тяните гриф к низу живота, сводя лопатки.'
+        },
+        {
+          id: 'a4',
+          name: 'Армейский жим (жим грифа вверх)',
+          setup: 'Гриф + петля под стопами (Оранжевая / Фиолетовая)',
+          target: '3 подхода × 10–12 повт.',
+          anim: 'overhead',
+          defaultBand: 'purple',
+          defaultReps: 10,
+          tips: 'Выжимайте гриф с груди строго вверх над головой. Не прогибайтесь сильно в пояснице, напрягите пресс.'
+        },
+        {
+          id: 'a5',
+          name: 'Сгибание рук с грифом на бицепс',
+          setup: 'Гриф + петля под стопами (Оранжевая / Фиолетовая)',
+          target: '3 подхода × 12–15 повт.',
+          anim: 'overhead',
+          defaultBand: 'orange',
+          defaultReps: 14,
+          tips: 'Хват снизу, локти прижаты к рёбрам. Поднимайте гриф без раскачки корпусом, пауза 1 сек наверху.'
+        }
+      ]
+    },
+    B: {
+      subtitle: 'Задняя цепь, Ширина спины, Дельты, Руки',
+      exercises: [
+        {
+          id: 'b1',
+          name: 'Румынская тяга с грифом',
+          setup: 'Гриф + мощная петля (Синяя / Красная)',
+          target: '4 подхода × 12–15 повт.',
+          anim: 'hinge',
+          defaultBand: 'red',
+          defaultReps: 12,
+          tips: 'Колени чуть согнуты и зафиксированы. Отводите таз назад, опуская гриф вдоль голеней до растяжения бицепса бедра. Спина идеальная.'
+        },
+        {
+          id: 'b2',
+          name: 'Тяга верхнего блока с рукоятками',
+          setup: 'Дверной якорь (сверху) + Рукоятки',
+          target: '4 подхода × 12–15 повт.',
+          anim: 'pulldown',
+          defaultBand: 'blue',
+          defaultReps: 12,
+          tips: 'Сидя на полу или на коленях лицом к двери. Тяните рукоятки к верху груди, опуская плечи вниз.'
+        },
+        {
+          id: 'b3',
+          name: 'Сведение рук перед грудью',
+          setup: 'Дверной якорь (уровень груди) + Рукоятки',
+          target: '3 подхода × 12–15 повт.',
+          anim: 'press',
+          defaultBand: 'purple',
+          defaultReps: 14,
+          tips: 'Спиной к двери. Сводите чуть согнутые в локтях руки перед собой, прожимая середину груди.'
+        },
+        {
+          id: 'b4',
+          name: 'Тяга грифа к подбородку (средняя дельта)',
+          setup: 'Гриф + петля (Жёлтая / Оранжевая)',
+          target: '3 подхода × 15–20 повт.',
+          anim: 'overhead',
+          defaultBand: 'orange',
+          defaultReps: 15,
+          tips: 'Широкий хват. Тяните гриф вдоль тела до уровня груди, ведя локти строго вверх и в стороны.'
+        },
+        {
+          id: 'b5',
+          name: 'Разгибания на трицепс в верхнем блоке',
+          setup: 'Дверной якорь (сверху) + Рукоятки / Гриф',
+          target: '3 подхода × 12–15 повт.',
+          anim: 'pulldown',
+          defaultBand: 'purple',
+          defaultReps: 14,
+          tips: 'Прижмите локти к бокам и полностью разгибайте руки вниз до пикового сокращения трицепса.'
+        }
+      ]
+    }
+  };
+
+  // --- STATE MANAGEMENT ---
+  let state = JSON.parse(localStorage.getItem('fitfilip_recomp_v1')) || {
+    currentProgram: 'A',
+    logs: [],      // { id, date, exId, exName, bandId, bandName, kg, reps }
+    metrics: [],   // { date, weight, steps, protein }
+    reminders: { workoutTime: '19:00', checkinTime: '21:30', enabled: false }
+  };
+
+  function saveState() {
+    localStorage.setItem('fitfilip_recomp_v1', JSON.stringify(state));
+  }
+
+  function todayStr() {
+    return new Date().toISOString().split('T')[0];
+  }
+
+  // --- NAVIGATION & RENDERING ---
+  function switchScreen(name, btn) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById('screen-' + name).classList.add('active');
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    if (name === 'progress') renderProgress();
+  }
+
+  function selectProgram(prog) {
+    state.currentProgram = prog;
+    saveState();
+    document.getElementById('tab-A').classList.toggle('active', prog === 'A');
+    document.getElementById('tab-B').classList.toggle('active', prog === 'B');
+    renderWorkout();
+  }
+
+  function renderWorkout() {
+    const prog = PROGRAMS[state.currentProgram];
+    document.getElementById('workout-subtitle').textContent = prog.subtitle;
+    const container = document.getElementById('exercises-container');
+    container.innerHTML = '';
+
+    const today = todayStr();
+
+    prog.exercises.forEach(ex => {
+      // Find last logged set for auto-fill
+      const exLogs = state.logs.filter(l => l.exId === ex.id);
+      const lastLog = exLogs[exLogs.length - 1];
+      const todayLogs = exLogs.filter(l => l.date === today);
+
+      const selectedBand = lastLog ? lastLog.bandId : ex.defaultBand;
+      const selectedReps = lastLog ? lastLog.reps : ex.defaultReps;
+
+      const bandOptions = BANDS.map(b =>
+        `<option value="${b.id}" ${b.id === selectedBand ? 'selected' : ''}>${b.name}</option>`
+      ).join('');
+
+      const setsHtml = todayLogs.map((s, idx) => `
+        <div class="set-row">
+          <div>
+            <b>Подход ${idx + 1}:</b> ${s.bandName} — <b>${s.reps} повт.</b>
+          </div>
+          <button class="del" onclick="deleteSet('${s.id}')" title="Удалить">×</button>
+        </div>
+      `).join('');
+
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <div class="card-title">
+          <span>${ex.name}</span>
+          <span style="font-size:12px; color:var(--accent);">${ex.target}</span>
+        </div>
+        <div class="setup-tag">🔧 ${ex.setup}</div>
+
+        <div class="anim-box">
+          ${SVGS[ex.anim]}
+          <div style="font-size:12px; color:var(--muted);">${ex.tips}</div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 2fr 1fr 1fr; gap:8px; align-items:end; margin-top:10px;">
+          <div>
+            <label>Резинка FITFILIP</label>
+            <select id="band-${ex.id}">${bandOptions}</select>
+          </div>
+          <div>
+            <label>Повторы</label>
+            <input type="number" id="reps-${ex.id}" value="${selectedReps}" min="1" max="50" />
+          </div>
+          <button class="primary" onclick="logSet('${ex.id}', '${ex.name}')">+ Сет</button>
+        </div>
+
+        <div style="margin-top:8px;">${setsHtml}</div>
+      `;
+      container.appendChild(card);
+    });
+  }
+
+  function logSet(exId, exName) {
+    const bandId = document.getElementById('band-' + exId).value;
+    const reps = parseInt(document.getElementById('reps-' + exId).value, 10) || 12;
+    const band = BANDS.find(b => b.id === bandId);
+
+    state.logs.push({
+      id: Date.now().toString(),
+      date: todayStr(),
+      exId,
+      exName,
+      bandId: band.id,
+      bandName: band.name,
+      kg: band.avg,
+      reps
+    });
+    saveState();
+    renderWorkout();
+    startRest(90);
+  }
+
+  function deleteSet(id) {
+    state.logs = state.logs.filter(l => l.id !== id);
+    saveState();
+    renderWorkout();
+  }
+
+  // --- REST TIMER ---
+  let restInterval = null;
+  let restSeconds = 0;
+
+  function startRest(sec) {
+    restSeconds = sec;
+    document.getElementById('rest-bar').style.display = 'flex';
+    updateRestDisplay();
+    clearInterval(restInterval);
+    restInterval = setInterval(() => {
+      restSeconds--;
+      updateRestDisplay();
+      if (restSeconds <= 0) {
+        stopRest();
+        playBeep();
+        if (navigator.vibrate) navigator.vibrate([300, 150, 300]);
+      }
+    }, 1000);
+  }
+
+  function addRest(sec) {
+    restSeconds += sec;
+    updateRestDisplay();
+  }
+
+  function stopRest() {
+    clearInterval(restInterval);
+    document.getElementById('rest-bar').style.display = 'none';
+  }
+
+  function updateRestDisplay() {
+    const m = String(Math.floor(restSeconds / 60)).padStart(2, '0');
+    const s = String(restSeconds % 60).padStart(2, '0');
+    document.getElementById('rest-timer-display').textContent = `${m}:${s}`;
+  }
+
+  function playBeep() {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(880, ctx.currentTime);
+      osc.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.35);
+    } catch (e) {}
+  }
+
+  // --- METRICS & PROGRESS ---
+  function saveDailyMetrics() {
+    const w = parseFloat(document.getElementById('in-weight').value);
+    const s = parseInt(document.getElementById('in-steps').value, 10) || 0;
+    const p = parseInt(document.getElementById('in-protein').value, 10) || 0;
+    const today = todayStr();
+
+    const existingIdx = state.metrics.findIndex(m => m.date === today);
+    const entry = {
+      date: today,
+      weight: !isNaN(w) ? w : (state.metrics[state.metrics.length - 1]?.weight || 92.0),
+      steps: s,
+      protein: p
+    };
+
+    if (existingIdx >= 0) state.metrics[existingIdx] = entry;
+    else state.metrics.push(entry);
+
+    saveState();
+    renderProgress();
+    alert('Показатели за сегодня сохранены!');
+  }
+
+  function renderProgress() {
+    const lastWeight = state.metrics.length ? state.metrics[state.metrics.length - 1].weight : 92.0;
+    document.getElementById('stat-weight').textContent = lastWeight.toFixed(1);
+    document.getElementById('header-goal').textContent = `${lastWeight.toFixed(1)} кг → 85 кг | 160г белка`;
+
+    const uniqueWorkoutDays = new Set(state.logs.map(l => l.date)).size;
+    document.getElementById('stat-workouts').textContent = uniqueWorkoutDays;
+
+    const last7 = state.metrics.slice(-7);
+    const avgSteps = last7.length
+      ? Math.round(last7.reduce((acc, m) => acc + (m.steps || 0), 0) / last7.length)
+      : 0;
+    document.getElementById('stat-avg-steps').textContent = avgSteps;
+
+    drawWeightChart();
+    renderHistoryList();
+  }
+
+  function drawWeightChart() {
+    const canvas = document.getElementById('weight-chart');
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    const data = state.metrics.slice(-14);
+    if (data.length < 2) {
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '14px sans-serif';
+      ctx.fillText('Добавьте вес минимум за 2 дня для построения графика', 24, 85);
+      return;
+    }
+
+    const weights = data.map(d => d.weight);
+    const minW = Math.min(...weights) - 0.5;
+    const maxW = Math.max(...weights) + 0.5;
+    const pad = 28;
+    const w = canvas.width - pad * 2;
+    const h = canvas.height - pad * 2;
+
+    ctx.strokeStyle = '#38bdf8';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+
+    data.forEach((d, i) => {
+      const x = pad + (i / (data.length - 1)) * w;
+      const y = pad + h - ((d.weight - minW) / (maxW - minW)) * h;
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+
+    data.forEach((d, i) => {
+      const x = pad + (i / (data.length - 1)) * w;
+      const y = pad + h - ((d.weight - minW) / (maxW - minW)) * h;
+      ctx.fillStyle = '#f8fafc';
+      ctx.beginPath();
+      ctx.arc(x, y, 4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.font = '11px sans-serif';
+      ctx.fillText(d.weight, x - 12, y - 8);
+    });
+  }
+
+  function renderHistoryList() {
+    const list = document.getElementById('history-list');
+    if (!state.logs.length) return;
+    const recent = [...state.logs].reverse().slice(0, 12);
+    list.innerHTML = recent.map(l => `
+      <div style="padding:6px 0; border-bottom:1px solid #334155; display:flex; justify-content:space-between;">
+        <span><b>${l.date}</b> · ${l.exName}</span>
+        <span style="color:var(--accent);">${l.bandName.split(' ')[0]} × ${l.reps}</span>
+      </div>
+    `).join('');
+  }
+
+  // --- BANDS REFERENCE ---
+  function renderBandsRef() {
+    const el = document.getElementById('bands-reference');
+    el.innerHTML = BANDS.map(b => `
+      <div style="display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid #334155;">
+        <span><span class="band-dot" style="background:${b.color}"></span>${b.name}</span>
+        <span style="color:var(--muted);">~${b.avg} кг ср.</span>
+      </div>
+    `).join('');
+  }
+
+  // --- REMINDERS & ICS EXPORT ---
+  function enableBrowserNotifications() {
+    if (!('Notification' in window)) {
+      alert('Ваш браузер не поддерживает уведомления.');
+      return;
+    }
+    Notification.requestPermission().then(perm => {
+      if (perm === 'granted') {
+        state.reminders.enabled = true;
+        state.reminders.workoutTime = document.getElementById('rem-workout-time').value;
+        state.reminders.checkinTime = document.getElementById('rem-checkin-time').value;
+        saveState();
+        document.getElementById('notif-status').textContent = '✅ Напоминания активны!';
+        new Notification('FITFILIP Recomp', { body: 'Уведомления о тренировках и чек-инах включены!' });
+      } else {
+        document.getElementById('notif-status').textContent = '❌ Разрешение отклонено в настройках браузера.';
+      }
+    });
+  }
+
+  // Check every minute if notification time matches
+  setInterval(() => {
+    if (!state.reminders.enabled || Notification.permission !== 'granted') return;
+    const now = new Date();
+    const hhmm = now.toTimeString().slice(0, 5);
+    const day = now.getDay(); // 1=Mon, 3=Wed, 5=Fri
+    if ([1, 3, 5].includes(day) && hhmm === state.reminders.workoutTime) {
+      new Notification('Время тренировки FITFILIP!', { body: '45 минут для рекомпозиции: гриф, резинки и прогресс.' });
+    }
+    if (hhmm === state.reminders.checkinTime) {
+      new Notification('Вечерний чек-ин', { body: 'Запишите шаги за день и проверьте норму белка (160 г).' });
+    }
+  }, 60000);
+
+  function downloadICS() {
+    const wTime = document.getElementById('rem-workout-time').value.replace(':', '') + '00';
+    const cTime = document.getElementById('rem-checkin-time').value.replace(':', '') + '00';
+    const dtStart = todayStr().replace(/-/g, '');
+
+    const ics = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//FITFILIP Recomp//RU',
+      'BEGIN:VEVENT',
+      `DTSTART:${dtStart}T${wTime}`,
+      'RRULE:FREQ=WEEKLY;BYDAY=MO,WE,FR',
+      'SUMMARY:Тренировка с резинками FITFILIP (А/Б)',
+      'DESCRIPTION:Открыть трекер FITFILIP Recomp. Сделать 4-5 упражнений с грифом и петлями.',
+      'BEGIN:VALARM',
+      'TRIGGER:-PT15M',
+      'ACTION:DISPLAY',
+      'DESCRIPTION:Через 15 минут тренировка!',
+      'END:VALARM',
+      'END:VEVENT',
+      'BEGIN:VEVENT',
+      `DTSTART:${dtStart}T${cTime}`,
+      'RRULE:FREQ=DAILY',
+      'SUMMARY:Чек-ин: Вес, Шаги (9000), Белок (160г)',
+      'DESCRIPTION:Зафиксировать показатели дня в трекере.',
+      'BEGIN:VALARM',
+      'TRIGGER:PT0M',
+      'ACTION:DISPLAY',
+      'DESCRIPTION:Заполните дневной прогресс!',
+      'END:VALARM',
+      'END:VEVENT',
+      'END:VCALENDAR'
+    ].join('\r\n');
+
+    const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'fitfilip_schedule.ics';
+    a.click();
+  }
+
+  // --- EXPORT / IMPORT ---
+  function exportData() {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `fitfilip_backup_${todayStr()}.json`;
+    a.click();
+  }
+
+  function importData(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      try {
+        state = JSON.parse(ev.target.result);
+        saveState();
+        renderWorkout();
+        renderProgress();
+        alert('База успешно восстановлена!');
+      } catch {
+        alert('Ошибка чтения файла.');
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  // --- DYNAMIC PWA MANIFEST ---
+  const manifest = {
+    name: 'FITFILIP Recomp 43',
+    short_name: 'FITFILIP',
+    start_url: '.',
+    display: 'standalone',
+    background_color: '#0f172a',
+    theme_color: '#0f172a',
+    icons: [{
+      src: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="20" fill="%230f172a"/><text x="50" y="65" font-size="50" text-anchor="middle" fill="%2338bdf8">F</text></svg>',
+      sizes: '192x192',
+      type: 'image/svg+xml'
+    }]
+  };
+  const manifestLink = document.createElement('link');
+  manifestLink.rel = 'manifest';
+  manifestLink.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/json' }));
+  document.head.appendChild(manifestLink);
+
+  // --- INIT ---
+  selectProgram(state.currentProgram);
+  renderBandsRef();
+  renderProgress();
+</script>
+</body>
+</html>
